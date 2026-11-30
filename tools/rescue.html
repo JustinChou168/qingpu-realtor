@@ -72,7 +72,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=26">
+<link rel="stylesheet" href="../assets/css/style.css?v=30">
 <link rel="stylesheet" href="../assets/css/tools.css?v=2">
 <style>.tool-page.narrow .wrap{max-width:860px;}</style>
 </head>
@@ -120,12 +120,12 @@
   <h2>步驟一：你的狀況，哪條路走得通？</h2>
   <div class="fields">
     <div class="field"><label for="r_loan">貸款餘額<span class="hint">寬限期內沒還本金，通常等於原貸款額</span></label><div class="unit-wrap"><input id="r_loan" type="number" inputmode="decimal" min="0" step="10" value="1000"><span class="unit">萬元</span></div></div>
-    <div class="field"><label for="r_rate">目前年利率</label><div class="unit-wrap"><input id="r_rate" type="number" inputmode="decimal" min="0" step="0.01" value="2.3"><span class="unit">%</span></div></div>
+    <div class="field"><label for="r_rate">目前年利率</label><div class="unit-wrap"><input id="r_rate" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="2.3"><span class="unit">%</span></div></div>
     <div class="field"><label for="r_left">寬限期結束後，還要還幾年<span class="hint">合約剩餘的本息攤還年限</span></label><div class="unit-wrap"><input id="r_left" type="number" inputmode="numeric" min="1" max="40" step="1" value="25"><span class="unit">年</span></div></div>
     <div class="field"><label for="r_income">每月房貸最多能負擔<span class="hint">扣掉生活費後，穩定付得起的金額</span></label><div class="unit-wrap"><input id="r_income" type="number" inputmode="decimal" min="0" step="1000" value="40000"><span class="unit">元</span></div></div>
     <div class="field"><label for="r_max">銀行最長可延到<span class="hint">寬限期後的剩餘年限上限，向銀行確認</span></label><div class="unit-wrap"><input id="r_max" type="number" inputmode="numeric" min="1" max="40" step="1" value="35"><span class="unit">年</span></div></div>
     <div class="field"><label for="r_cash">可以拿來先還本金的現金</label><div class="unit-wrap"><input id="r_cash" type="number" inputmode="decimal" min="0" step="10" value="100"><span class="unit">萬元</span></div></div>
-    <div class="field"><label for="r_rate2">他行可能談到的利率<span class="hint">不確定就填目前利率</span></label><div class="unit-wrap"><input id="r_rate2" type="number" inputmode="decimal" min="0" step="0.01" value="2.0"><span class="unit">%</span></div></div>
+    <div class="field"><label for="r_rate2">他行可能談到的利率<span class="hint">不確定就填目前利率</span></label><div class="unit-wrap"><input id="r_rate2" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="2.0"><span class="unit">%</span></div></div>
   </div>
 </div>
 <div id="rr"></div>
@@ -190,7 +190,7 @@
   try{ document.getElementById('year').textContent = new Date().getFullYear(); }catch(e){}
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c1b98ec00c354506af8922e543750f8f"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="../assets/js/tools-common.js?v=1"></script>
+<script src="../assets/js/tools-common.js?v=2"></script>
 <script>
 (function(){
   function kpi(k,v,c){ return '<div class="kpi'+(c?' '+c:'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'; }

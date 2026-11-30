@@ -72,7 +72,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=26">
+<link rel="stylesheet" href="../assets/css/style.css?v=30">
 <link rel="stylesheet" href="../assets/css/tools.css?v=2">
 <style>.tool-page.narrow .wrap{max-width:860px;}</style>
 </head>
@@ -193,7 +193,7 @@
   try{ document.getElementById('year').textContent = new Date().getFullYear(); }catch(e){}
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c1b98ec00c354506af8922e543750f8f"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="../assets/js/tools-common.js?v=1"></script>
+<script src="../assets/js/tools-common.js?v=2"></script>
 <script>
 (function(){
   var RATES={p:[45,35,20,15], c:[45,35,20,20]};
@@ -216,6 +216,7 @@
     var gain=sale-cost-cfee-sfee-land;
     var taxable=Math.max(gain,0);
     var warn=[];
+    if(acq<new Date('2016-01-01')){ warn.push('取得日在 105 年 1 月 1 日之前，這筆交易<strong>不適用房地合一稅</strong>（改依舊制：土地漲價按土地增值稅，房屋部分的所得另依所得稅規定處理）。下方數字只是照 2.0 稅率套算的參考，請勿當成實際稅額，務必先問會計師或國稅局。'); }
     var self=isP && T.radio('t_self')==='1';
     if(self && yrs<=6){ warn.push('持有期間未超過 6 年，通常不符自住優惠的「連續滿 6 年」條件，下方仍照你選的方式試算，請再確認。'); }
     var normalTax=taxable*rate/100;

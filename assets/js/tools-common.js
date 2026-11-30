@@ -2,7 +2,14 @@
 (function(){
   var T = {
     $: function(id){ return document.getElementById(id); },
-    num: function(id){ var el=document.getElementById(id); if(!el) return 0; var v=parseFloat(String(el.value).replace(/,/g,'')); return isFinite(v)?v:0; },
+    /* 讀數字：空白／亂打當 0；負數當 0；超過欄位 max 的當 max（避免亂填超大數字讓頁面當機或算出離譜結果） */
+    num: function(id){
+      var el=document.getElementById(id); if(!el) return 0;
+      var v=parseFloat(String(el.value).replace(/,/g,'')); if(!isFinite(v)) return 0;
+      if(v<0) v=0;
+      var mx=parseFloat(el.getAttribute('max')); if(isFinite(mx) && v>mx) v=mx;
+      return v;
+    },
     val: function(id){ var el=document.getElementById(id); return el?el.value:''; },
     radio: function(name){ var el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:''; },
     nt: function(n){ n=Math.round(n); return (n<0?'-':'')+'NT$ '+Math.abs(n).toLocaleString('en-US'); },
@@ -13,6 +20,7 @@
     pmt: function(P, r, n){ if(n<=0) return 0; if(r===0) return P/n; var k=Math.pow(1+r,n); return P*r*k/(k-1); },
     /* 房貸逐月模擬。rateAt(月序號 t) 回傳年利率(%)；graceM 寬限月數；method: equal|principal */
     schedule: function(P, n, graceM, rateAt, method){
+      n=Math.min(Math.max(Math.floor(n)||0,0),600);   /* 最長 50 年，防止當機 */
       var bal=P, rows=[], total=0, interestTotal=0, curPay=0, curRate=null, first=null, firstAfter=null, lastPay=0;
       var yr={};
       for(var t=1;t<=n;t++){
@@ -47,7 +55,17 @@
     /* 輸入變動即時重算 */
     bind: function(scope, fn){
       var els=scope.querySelectorAll('input,select');
-      els.forEach(function(e){ e.addEventListener('input', fn); e.addEventListener('change', fn); });
+      els.forEach(function(e){
+        e.addEventListener('input', fn);
+        e.addEventListener('change', function(){
+          /* 離開欄位時，把超過上限的數字改回上限，畫面上的數字就和實際計算一致 */
+          if(e.type==='number' && e.value!==''){
+            var v=parseFloat(e.value), mx=parseFloat(e.getAttribute('max')), mn=parseFloat(e.getAttribute('min'));
+            if(isFinite(v)){ if(isFinite(mx)&&v>mx) e.value=mx; else if(isFinite(mn)&&v<mn) e.value=mn; }
+          }
+          fn();
+        });
+      });
       fn();
     },
     /* 日期加 N 年（含閏年處理） */

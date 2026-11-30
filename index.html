@@ -744,11 +744,11 @@
             <div class="two-col">
               <div class="field">
                 <label for="b-name">姓名 *</label>
-                <input id="b-name" name="name" type="text" placeholder="怎麼稱呼您" required>
+                <input id="b-name" name="name" type="text" placeholder="怎麼稱呼您" autocomplete="name" maxlength="30" required>
               </div>
               <div class="field">
                 <label for="b-phone">電話 *</label>
-                <input id="b-phone" name="phone" type="tel" placeholder="方便聯絡的電話" required>
+                <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="方便聯絡的電話" pattern="[0-9+\-\(\)\s]{8,16}" title="請輸入有效的電話號碼，例如 0912345678" minlength="8" maxlength="16" required>
               </div>
             </div>
             <div class="field">
@@ -836,6 +836,11 @@
     document.getElementById('expYears').textContent = yrs;
   }catch(e){}
 
+  try{
+    /* 預約日期不能選過去的日子（用本機日期） */
+    var bd = document.getElementById('b-date');
+    if(bd){ var n0 = new Date(); bd.min = n0.getFullYear() + '-' + ('0'+(n0.getMonth()+1)).slice(-2) + '-' + ('0'+n0.getDate()).slice(-2); }
+  }catch(e){}
   var form = document.getElementById('bookingForm');
   var statusEl = document.getElementById('formStatus');
   var summaryBox = document.getElementById('bookingSummary');
@@ -875,20 +880,28 @@
         }
 
         var copied = false;
-        try{
-          if(navigator.clipboard && navigator.clipboard.writeText){
-            navigator.clipboard.writeText(text);
-            copied = true;
-          }
-        }catch(clipErr){}
-        if(!copied && summaryBox){
+        function legacyCopy(){
+          if(!summaryBox) return false;
           try{
             summaryBox.focus();
             summaryBox.select();
-            document.execCommand('copy');
-            copied = true;
-          }catch(execErr){}
+            return !!document.execCommand('copy');
+          }catch(execErr){ return false; }
         }
+        try{
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            /* 非同步：成功才說「已複製」，失敗就改用舊方法，再不行才請客人自己複製 */
+            navigator.clipboard.writeText(text).then(function(){
+              copied = true;
+            }, function(){
+              copied = legacyCopy();
+              if(!copied){ statusEl.textContent = statusEl.textContent.replace('已複製您的預約內容。','請把下方欄位裡的預約內容複製起來。').replace('已複製您的預約內容，LINE 已為您開啟，請直接貼上（長按畫面選擇貼上）並傳送給我！','已為您開啟 LINE，請把下方欄位裡的預約內容複製後貼上傳送給我！'); }
+            });
+            copied = true;   /* 先假設成功（訊息立即顯示）；失敗時上面會把訊息改掉 */
+          }else{
+            copied = legacyCopy();
+          }
+        }catch(clipErr){ copied = legacyCopy(); }
 
         window.open('https://line.me/ti/p/~show08955', '_blank', 'noopener');
 

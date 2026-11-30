@@ -72,7 +72,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=26">
+<link rel="stylesheet" href="../assets/css/style.css?v=30">
 <link rel="stylesheet" href="../assets/css/tools.css?v=2">
 <style>.tool-page.narrow .wrap{max-width:860px;}</style>
 </head>
@@ -127,7 +127,7 @@
     <div class="panel" id="f1">
       <div class="fields">
         <div class="field"><label for="loan">貸款金額<span class="hint">向銀行借的總額</span></label><div class="unit-wrap"><input id="loan" type="number" inputmode="decimal" min="0" step="10" value="1000"><span class="unit">萬元</span></div></div>
-        <div class="field"><label for="rate">年利率<span class="hint">以銀行核貸利率為準</span></label><div class="unit-wrap"><input id="rate" type="number" inputmode="decimal" min="0" step="0.01" value="2.2"><span class="unit">%</span></div></div>
+        <div class="field"><label for="rate">年利率<span class="hint">以銀行核貸利率為準</span></label><div class="unit-wrap"><input id="rate" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="2.2"><span class="unit">%</span></div></div>
         <div class="field"><label for="years">貸款年限</label><div class="unit-wrap"><input id="years" type="number" inputmode="numeric" min="1" max="40" step="1" value="30"><span class="unit">年</span></div></div>
         <div class="field"><label for="grace">寬限期<span class="hint">只繳息、不還本金；名下已有房貸的第二戶以上，央行規定無寬限期</span></label><select id="grace"><option value="0">無寬限期</option><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option><option value="4">4 年</option><option value="5">5 年</option></select></div>
       </div>
@@ -174,7 +174,7 @@
         <div class="field"><label for="h_ins">火災＋地震險（每年）</label><div class="unit-wrap"><input id="h_ins" type="number" inputmode="decimal" min="0" step="500" value="5000"><span class="unit">元</span></div></div>
         <div class="field"><label for="h_fix">維修預備金（每年）</label><div class="unit-wrap"><input id="h_fix" type="number" inputmode="decimal" min="0" step="1000" value="20000"><span class="unit">元</span></div></div>
         <div class="field"><label for="h_loan">貸款金額（算房貸利息用）</label><div class="unit-wrap"><input id="h_loan" type="number" inputmode="decimal" min="0" step="10" value="1200"><span class="unit">萬元</span></div></div>
-        <div class="field"><label for="h_irate">貸款年利率</label><div class="unit-wrap"><input id="h_irate" type="number" inputmode="decimal" min="0" step="0.01" value="2.2"><span class="unit">%</span></div></div>
+        <div class="field"><label for="h_irate">貸款年利率</label><div class="unit-wrap"><input id="h_irate" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="2.2"><span class="unit">%</span></div></div>
       </div>
     </div>
     <div id="r3"></div>
@@ -222,7 +222,7 @@
   try{ document.getElementById('year').textContent = new Date().getFullYear(); }catch(e){}
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c1b98ec00c354506af8922e543750f8f"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="../assets/js/tools-common.js?v=1"></script>
+<script src="../assets/js/tools-common.js?v=2"></script>
 <script>
 (function(){
   T.tabs(document.getElementById('calcApp'));
