@@ -1,0 +1,49 @@
+/* 2026-12 大改版：全站外殼更新（頁首、按鈕、卡片、標題）＋首頁新版首屏。
+   只用既有的色彩變數，淺色／深色模式都跟著走。 */
+
+/* ---------- 全站外殼 ---------- */
+header.site{background:var(--bg);box-shadow:0 8px 26px -22px rgba(16,30,50,.45)}
+.navrow{padding-block:12px}
+nav.links{gap:2px}
+nav.links a{padding:8px 8px;white-space:nowrap;border-radius:9px;font-weight:500;transition:background .15s,color .15s}
+nav.links a:hover{background:var(--surface);color:var(--navy)}
+.btn{border-radius:999px;padding:12px 22px}
+.btn-orange{box-shadow:0 12px 24px -16px rgba(0,115,214,.7)}
+.card,.svc,.article,.flow,.faq,.case-story,.pcard{border-radius:16px}
+.head h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--orange);margin:12px auto 0}
+.head .eyebrow{letter-spacing:.14em}
+
+@media (min-width:860px) and (max-width:1099px){nav.links{font-size:.86rem}.navrow{gap:8px}.navrow .btn{padding:11px 16px}}
+
+/* ---------- 首頁新版首屏 ---------- */
+.hero.v2{background:linear-gradient(180deg,var(--surface-navy) 0%,var(--bg) 100%);padding-block:44px 30px;color:var(--ink)}
+.hero.v2::before{opacity:.16}
+.hero.v2 .eyebrow{color:var(--orange)}
+.hero.v2 h1{color:var(--navy)}
+.hero.v2 .tagline{color:var(--ink-soft)}
+.hero.v2 .btn-ghost{border-color:var(--line);color:var(--ink);background:var(--bg)}
+.hero.v2 .btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+.hero.v2 .hero-text{min-width:0}
+
+.hero-panel{margin-top:24px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);text-align:left}
+.hp-title{font-weight:800;font-size:.85rem;color:var(--ink-soft);margin-bottom:12px;letter-spacing:.04em}
+.hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:560px){.hp-grid{grid-template-columns:repeat(4,1fr)}}
+.hp-grid a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border-radius:14px;background:var(--surface);
+  text-decoration:none;color:var(--navy);font-weight:800;font-size:.92rem;text-align:center;border:1px solid transparent;transition:border-color .15s,transform .15s}
+.hp-grid a:hover{border-color:var(--orange);transform:translateY(-2px)}
+.hp-grid a small{display:block;font-weight:500;font-size:.74rem;color:var(--ink-soft);margin-top:2px}
+.hp-grid .hi{width:42px;height:42px;border-radius:13px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center}
+.hp-grid .hi .ico{width:22px;height:22px}
+
+.hero.v2 .photo-frame{width:min(290px,66vw)}
+.hero.v2 .photo-frame::before{border-radius:32px;inset:-10px;transform:rotate(-3deg)}
+.hero.v2 .photo-frame img{border-radius:26px;aspect-ratio:4/5;border:4px solid var(--bg)}
+.hero.v2 .badge-float{background:var(--orange);bottom:14px;right:-14px}
+
+.trust{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (min-width:860px){.trust{grid-template-columns:repeat(4,1fr)}}
+.trust div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.trust b{display:block;font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:1.02rem;color:var(--navy)}
+.trust span{font-size:.78rem;color:var(--ink-soft)}
+.trust b .exp-y{font-size:inherit;color:inherit}

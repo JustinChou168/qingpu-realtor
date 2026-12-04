@@ -87,6 +87,7 @@
 <link rel="stylesheet" href="assets/css/style.css?v=30">
 <link rel="stylesheet" href="assets/css/home-bg.css?v=1">
 <link rel="stylesheet" href="assets/css/home-quick.css?v=1">
+<link rel="stylesheet" href="assets/css/redesign.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -120,7 +121,7 @@
   </div>
 </header>
 
-<section class="hero" id="main">
+<section class="hero v2" id="main">
   <div class="wrap">
     <div class="hero-inner">
       <div class="hero-text">
@@ -128,14 +129,15 @@
         <h1>買房賣房不踩雷<br>青埔房仲小賈，為你使命必達</h1>
         <p class="tagline">111年第二季榮獲績優人員肯定。買房賣房動輒幾百萬，我的做法很簡單：能算給你看的就算給你看，能陪你去現場的就不只是在電話裡說。</p>
 
-        <ul class="tag-row">
-          <li>住宅買賣</li>
-          <li>工商不動產</li>
-          <li>資產配置規劃</li>
-          <li>家族資產傳承</li>
-          <li>行情評估</li>
-          <li>誠信透明溝通</li>
-        </ul>
+        <nav class="hero-panel" aria-label="快速入口">
+          <div class="hp-title">你現在想做什麼？</div>
+          <div class="hp-grid">
+            <a href="residential/index.html"><span class="hi"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#i-home"/></svg></span>我要買房<small>成屋・預售・透天</small></a>
+            <a href="#booking"><span class="hi"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#i-brief"/></svg></span>我要賣房<small>免費行情評估</small></a>
+            <a href="#market"><span class="hi"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#i-pin"/></svg></span>看青埔行情<small>A17・A18・A19</small></a>
+            <a href="tools/index.html"><span class="hi"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#i-calc"/></svg></span>試算工具<small>房貸・稅費</small></a>
+          </div>
+        </nav>
 
         <div class="hero-ctas">
           <a class="btn btn-orange" href="#booking">免費行情評估</a>
@@ -151,55 +153,11 @@
       </div>
     </div>
 
-    <div class="hero-stats">
-      <div class="stat-tile">
-        <span class="stat-icon"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#i-award"/></svg></span>
-        <div>
-          <div class="num">111 年 Q2</div>
-          <div class="lbl">績優人員</div>
-        </div>
-      </div>
-      <div class="stat-tile">
-        <span class="stat-icon"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#i-pin"/></svg></span>
-        <div>
-          <div class="num">青埔．大桃園</div>
-          <div class="lbl">服務範圍</div>
-        </div>
-      </div>
-      <div class="stat-tile">
-        <span class="stat-icon"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#i-brief"/></svg></span>
-        <div>
-          <div class="num">住宅．工商．資產配置</div>
-          <div class="lbl">專精項目</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="quick" id="quick" aria-label="快速入口">
-  <div class="wrap">
-    <div class="quick-grid">
-      <a class="svc" href="residential/index.html">
-        <div class="icon"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#i-home"/></svg></div>
-        <h3>我要買房</h3>
-        <p>青埔、大桃園成屋與預售，先看行情，再陪你現場把關。</p>
-      </a>
-      <a class="svc" href="#booking">
-        <div class="icon"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#i-brief"/></svg></div>
-        <h3>我要賣房</h3>
-        <p>免費行情評估，先把數字和稅費算給你看，再決定怎麼賣。</p>
-      </a>
-      <a class="svc" href="tools/index.html">
-        <div class="icon"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#i-calc"/></svg></div>
-        <h3>買賣試算工具</h3>
-        <p>房貸、房地合一稅、重購退稅，多種免費工具直接試算。</p>
-      </a>
-      <a class="svc" href="#market">
-        <div class="icon"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#i-pin"/></svg></div>
-        <h3>青埔行情一覽</h3>
-        <p>A17、A18、A19 三站近期單價，一頁看完。</p>
-      </a>
+    <div class="trust">
+      <div><b>從業 <span class="exp-y">5</span> 年</b><span>青埔、大桃園在地深耕</span></div>
+      <div><b>111 年 Q2</b><span>有巢氏房屋績優人員</span></div>
+      <div><b>青埔 A18 高鐵</b><span>有巢氏房屋加盟店</span></div>
+      <div><b>住宅・工商</b><span>資產配置・家族傳承</span></div>
     </div>
   </div>
 </section>
@@ -895,6 +853,7 @@
     var now = new Date(), yrs = now.getFullYear() - 2020;
     if(now.getMonth() < 10) yrs--;
     document.getElementById('expYears').textContent = yrs;
+    document.querySelectorAll('.exp-y').forEach(function(e){ e.textContent = yrs; });
   }catch(e){}
 
   try{
