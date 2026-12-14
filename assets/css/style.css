@@ -324,6 +324,7 @@
   .flow li span{font-size:.85rem;line-height:1.7;color:var(--ink-soft);}
   .more-links{text-align:center;margin-top:36px;}
   .more-links p{color:var(--ink-soft);margin:0 0 4px;font-size:.92rem;}
+  .more-links .hero-ctas{justify-content:center;}
 
   /* why grid */
   .grid4{display:grid;grid-template-columns:1fr;gap:18px;}
