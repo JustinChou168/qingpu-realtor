@@ -551,30 +551,10 @@
 </section>
 <script>
 (function(){
-  var SHEET_ID = '1wTT8ipa0M6ZOZLjqbRvZOJrbDuRmf_LKKUhH8KsySwI';
-  var CSV_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&gid=0';
+  var DATA_URL = 'assets/data/listings.json?v=1';
+  var PREFIX = '';
   var grid = document.getElementById('home-listings-grid');
   if (!grid) return;
-
-  function parseCSV(text){
-    var rows = [], row = [], field = '', inQuotes = false;
-    for (var i = 0; i < text.length; i++){
-      var c = text[i], next = text[i+1];
-      if (inQuotes){
-        if (c === '"' && next === '"'){ field += '"'; i++; }
-        else if (c === '"'){ inQuotes = false; }
-        else { field += c; }
-      } else {
-        if (c === '"'){ inQuotes = true; }
-        else if (c === ','){ row.push(field); field = ''; }
-        else if (c === '\r'){ /* skip */ }
-        else if (c === '\n'){ row.push(field); rows.push(row); row = []; field = ''; }
-        else { field += c; }
-      }
-    }
-    if (field.length || row.length){ row.push(field); rows.push(row); }
-    return rows;
-  }
 
   function esc(s){
     var d = document.createElement('div');
@@ -584,6 +564,7 @@
 
   function card(item){
     var cover = item['封面照片網址'] && item['封面照片網址'].trim();
+    if (cover && !/^https?:/.test(cover)) cover = PREFIX + cover;
     var type = (item['類型'] || '').trim();
     var title = (item['標題'] || '').trim();
     if (!title) return '';
@@ -605,17 +586,11 @@
       + '<div class="status">' + esc(priceLine) + '</div></div>';
   }
 
-  fetch(CSV_URL)
-    .then(function(res){ if (!res.ok) throw new Error('fetch failed'); return res.text(); })
-    .then(function(text){
-      var rows = parseCSV(text);
-      if (rows.length < 2){ throw new Error('no data'); }
-      var headers = rows[0];
-      var items = rows.slice(1).map(function(r){
-        var obj = {};
-        headers.forEach(function(h, i){ obj[h] = r[i]; });
-        return obj;
-      }).slice(0, 4);
+  fetch(DATA_URL)
+    .then(function(res){ if (!res.ok) throw new Error('fetch failed'); return res.json(); })
+    .then(function(items){
+      if (!items || !items.length){ throw new Error('no data'); }
+      items = items.slice(0, 4);
       var html = items.map(card).filter(Boolean).join('');
       grid.innerHTML = html || '<p class="note" style="text-align:center;width:100%;">目前沒有上架中的物件，歡迎直接加 LINE 詢問。</p>';
     })
