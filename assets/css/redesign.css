@@ -47,3 +47,20 @@ nav.links a:hover{background:var(--surface);color:var(--navy)}
 .trust b{display:block;font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:1.02rem;color:var(--navy)}
 .trust span{font-size:.78rem;color:var(--ink-soft)}
 .trust b .exp-y{font-size:inherit;color:inherit}
+
+/* 2026-12-24 Manus optimization */
+body{font-size:17px;line-height:1.65}
+p,li{line-height:1.75}
+.hp-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp-main{display:block;min-height:76px;padding:16px;border-radius:16px;text-decoration:none;border:2px solid var(--navy);color:var(--navy);background:#fff}
+.hp-main span{display:block;font-size:1.25rem;font-weight:900;line-height:1.35}
+.hp-main small{display:block;margin-top:4px;color:#334155;font-size:.88rem;line-height:1.5}
+.hp-sell{background:var(--navy);color:#fff}.hp-sell small{color:#e2e8f0}
+.hp-sub{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-weight:700}.hp-sub a{min-height:44px;display:inline-flex;align-items:center}
+.btn{min-height:48px}
+.verify-box{max-width:900px;margin:24px auto;padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:left}
+.verify-box h3{margin-top:0;color:var(--navy)}.verify-box li{margin:6px 0}
+.must-read{max-width:980px;margin:0 auto 24px;text-align:left}.must-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.must-grid a{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);text-decoration:none}.must-grid b{display:block;margin-bottom:6px}.must-grid span{color:#334155;line-height:1.6}
+.article-cover{object-fit:contain!important;background:#eef2f7}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.market-table{max-width:900px;margin:18px auto 0}.market-table table{min-width:620px;width:100%}
+@media(max-width:700px){body{font-size:16px}.hp-split,.must-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(1.85rem,9vw,2.4rem)} .quickbar{display:flex}.quickbar a{min-height:56px}.quickbar .quick-primary{flex:1.6;background:#06c755;color:#fff;font-weight:900} footer{padding-bottom:86px}}
