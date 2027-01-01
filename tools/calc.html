@@ -131,7 +131,7 @@
         <div class="field"><label for="loan">貸款金額<span class="hint">向銀行借的總額</span></label><div class="unit-wrap"><input id="loan" type="number" inputmode="decimal" min="0" step="10" value="1000"><span class="unit">萬元</span></div></div>
         <div class="field"><label for="rate">年利率<span class="hint">以銀行核貸利率為準</span></label><div class="unit-wrap"><input id="rate" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="2.2"><span class="unit">%</span></div></div>
         <div class="field"><label for="years">貸款年限</label><div class="unit-wrap"><input id="years" type="number" inputmode="numeric" min="1" max="40" step="1" value="30"><span class="unit">年</span></div></div>
-        <div class="field"><label for="grace">寬限期<span class="hint">只繳息、不還本金；名下已有房貸的第二戶以上，央行規定無寬限期</span></label><select id="grace"><option value="0">無寬限期</option><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option><option value="4">4 年</option><option value="5">5 年</option></select></div>
+        <div class="field"><label for="grace">寬限期<span class="hint">只繳息、不還本金；自然人第二戶以上購屋貸款，央行規定無寬限期（2026/12/18 起）</span></label><select id="grace"><option value="0">無寬限期</option><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option><option value="4">4 年</option><option value="5">5 年</option></select></div>
       </div>
       <div class="field" style="margin-top:14px;"><label>還款方式</label>
         <div class="seg">
@@ -146,8 +146,8 @@
   <section class="tt-pane" aria-label="買房現金準備">
     <div class="panel" id="f2">
       <div class="fields">
-        <div class="field"><label for="b_who">購屋身分<span class="hint">央行信用管制：第二戶上限 7 成（2026/9/18 起），第三戶以上與高價住宅 3 成</span></label>
-          <select id="b_who"><option value="80">第一戶（成數依銀行審核）</option><option value="70">第二戶（上限 7 成）</option><option value="30">第三戶以上／高價住宅／公司（上限 3 成）</option></select></div>
+        <div class="field"><label for="b_who">購屋身分<span class="hint">央行信用管制（2026/12/18 起）：自然人第二戶刪除成數上限（依銀行審核、無寬限期），第三戶以上與高價住宅上限 4 成</span></label>
+          <select id="b_who"><option value="80">第一戶（成數依銀行審核）</option><option value="80">第二戶（無央行成數上限，依銀行審核）</option><option value="40">第三戶以上／高價住宅／公司（上限 4 成）</option></select></div>
         <div class="field"><label for="b_price">成交總價</label><div class="unit-wrap"><input id="b_price" type="number" inputmode="decimal" min="0" step="10" value="1500"><span class="unit">萬元</span></div></div>
         <div class="field"><label for="b_ltv">貸款成數</label><div class="unit-wrap"><input id="b_ltv" type="number" inputmode="decimal" min="0" max="100" step="1" value="80"><span class="unit">%</span></div></div>
         <div class="field"><label for="b_rv">房屋評定現值<span class="hint">看房屋稅單或詢問賣方；新成屋常見約佔成交價 1～2 成</span></label><div class="unit-wrap"><input id="b_rv" type="number" inputmode="decimal" min="0" step="1" value="150"><span class="unit">萬元</span></div></div>
@@ -182,7 +182,7 @@
     <div id="r3"></div>
   </section>
 </div>
-<p class="note" style="margin-top:14px;"><strong>規則整理時間：</strong>2026 年 10 月。房屋稅自住稅率與非自住法定區間依現行房屋稅條例；契稅（房屋評定現值 × 6%）、印花稅（（土地公告現值＋房屋評定現值）× 0.1%）、登記規費（（申報地價＋房屋評定現值）× 0.1%）依一般算法概估，實際金額以稅單與代書試算為準。貸款成數：央行 2026/9/17 公告，自然人第二戶上限由 6 成調為 7 成（無寬限期），第三戶以上、高價住宅與公司法人 3 成維持不變；第一戶無央行成數上限，依銀行審核。</p>
+<p class="note" style="margin-top:14px;"><strong>規則整理時間：</strong>2027 年 1 月（央行管制依 2026/12/17 決議、12/18 起實施）。房屋稅自住稅率與非自住法定區間依現行房屋稅條例；契稅（房屋評定現值 × 6%）、印花稅（（土地公告現值＋房屋評定現值）× 0.1%）、登記規費（（申報地價＋房屋評定現值）× 0.1%）依一般算法概估，實際金額以稅單與代書試算為準。貸款成數：央行 2026/12/17 決議、12/18 起實施，重貼現率 2.125%；自然人第二戶刪除成數上限（無寬限期，實際成數依銀行審核），第三戶以上、高價住宅與公司法人上限由 3 成放寬至 4 成（無寬限期）；桃園高價住宅門檻 5,000 萬元。資料來源：<a href="https://www.cbc.gov.tw/tw/cp-971-197348-21d56-1.html" target="_blank" rel="noopener">中央銀行新聞稿（2026-12-17）</a>。</p>
     <div class="disclaimer">本工具為概算與資訊整理，不構成稅務、法律或投資建議；實際稅額、貸款條件與資格以主管機關、金融機構及個案核定為準。</div>
     <div class="tool-cta">
       <p>想把你的案子算得更準？</p>

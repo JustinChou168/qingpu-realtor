@@ -150,8 +150,8 @@
   </div>
 </div>
 <div id="qr"></div>
-<p class="note"><strong>方案重點（2026 年 10 月整理）：</strong>貸款成數最高 8 成、年限最長 40 年、寬限期最長 5 年；利率前 3 年補貼後 1.775%，第 4 至 6 年補貼逐年遞減（1.9%、2.025%、2.15%），第 7 年起回到基準利率；一段式機動利率。</p>
-    <div class="disclaimer">規則整理自行政院公告與主要媒體報導（2026 年 10 月）。桃園市在公開資料中未單獨列出房價上限，本工具依「其他縣市」2,000 萬元判讀；「無自有住宅」「自住」等細部條件請以公股銀行最新公告與審核為準。利息補貼期滿後（第 7 年起）以基準利率 2.275% 假設，機動利率會隨央行調整，月付金僅供概算。</div>
+<p class="note"><strong>方案重點（2027 年 1 月整理）：</strong>貸款成數最高 8 成、年限最長 40 年、寬限期最長 5 年；利率前 3 年補貼後 1.9%，第 4 至 6 年補貼逐年遞減（2.025%、2.15%、2.275%），第 7 年起回到原利率 2.4%；一段式機動利率。申請期間至 2029/7/31。</p>
+    <div class="disclaimer">規則整理自國庫署公告（2027 年 1 月核對；利率依 2026/12/23 公告）。桃園市在公開資料中未單獨列出房價上限，本工具依「其他縣市」2,000 萬元判讀；「無自有住宅」「自住」等細部條件請以公股銀行最新公告與審核為準。利息補貼期滿後（第 7 年起）以原利率 2.4% 假設，機動利率會隨央行調整，月付金僅供概算。</div>
     <div class="tool-cta">
       <p>想把你的案子算得更準？</p>
       <div class="sm">帶著物件或持有狀況來聊聊，我幫你逐項核對。</div>
@@ -195,7 +195,7 @@
 <script src="../assets/js/tools-common.js?v=2"></script>
 <script>
 (function(){
-  function rateAt(t){ var y=Math.ceil(t/12); return y<=3?1.775 : y===4?1.9 : y===5?2.025 : y===6?2.15 : 2.275; }
+  function rateAt(t){ var y=Math.ceil(t/12); return y<=3?1.9 : y===4?2.025 : y===5?2.15 : y===6?2.275 : 2.4; }
   function pill(t, c){ return '<span class="pill '+c+'">'+t+'</span>'; }
   function row(p, text){ return '<div class="verdict">'+p+'<div>'+text+'</div></div>'; }
   function kpi(k,v,c){ return '<div class="kpi'+(c?' '+c:'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'; }
@@ -238,7 +238,7 @@
       '<div class="sub">'+(limited?'受額度上限 '+quota.toLocaleString('en-US')+' 萬限制，':'依房價 8 成，')+'自備款約 '+T.wan((price-loan)*10000)+'（不含稅費）。</div>'+
       '<div class="kpis">'+kpi('第 1 年每月', T.nt(y1.firstPay))+kpi('第 7 年起每月', T.nt(y7.firstPay), 'warn')+kpi('全期總利息', T.nt(s.interest))+kpi('自備款', T.nt((price-loan)*10000))+'</div></div>'+
       '<div class="panel"><h3>前 8 年每月付款變化</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>年度</th><th>利率</th><th>每月付款（元）</th><th>本年還本金</th><th>本年繳利息</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-      '<p class="note" style="margin:10px 0 0;">'+(gm>0?'寬限期內每月只繳利息；寬限期結束後月付會明顯跳升，建議提前用<a href="grace.html" style="color:var(--orange);font-weight:700;">寬限期到期試算器</a>評估。':'每年依當年利率重新計算月付。')+' 第 7 年起以基準利率 2.275% 假設。</p></div>';
+      '<p class="note" style="margin:10px 0 0;">'+(gm>0?'寬限期內每月只繳利息；寬限期結束後月付會明顯跳升，建議提前用<a href="grace.html" style="color:var(--orange);font-weight:700;">寬限期到期試算器</a>評估。':'每年依當年利率重新計算月付。')+' 第 7 年起以原利率 2.4% 假設。</p></div>';
     T.html('qr', verdictBox + loanBox);
   }
   T.bind(document.getElementById('qf'), calc);
