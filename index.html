@@ -109,8 +109,6 @@
       <a href="commercial/index.html">工商不動產</a>
       <a href="asset-allocation/index.html">資產配置</a>
       <a href="family-office/index.html">家族資產傳承</a>
-      <a href="listings/index.html">精選物件</a>
-      <a href="case/index.html">建案開箱</a>
       <a href="#articles">房產知識</a>
       <a href="tools/index.html">房產工具</a>
     </nav>
@@ -399,7 +397,6 @@
       <span class="area-tag">樺龍青蔦</span>
       <span class="area-tag">樺龍青藝</span>
       <span class="area-tag">首富</span>
-      <span class="area-tag">桃大真</span>
       <span class="area-tag">威均帝璽</span>
       <span class="area-tag">禾林 RichOne3</span>
       <span class="area-tag">亞昕喜徠登</span>
@@ -539,69 +536,6 @@
   </div>
 </section>
 
-<section id="listings">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">LISTINGS</span>
-      <h2>精選物件</h2>
-      <p>目前手上的出售委託整理，坪數、格局、價格一次看，更多物件請到精選物件頁。</p>
-    </div>
-    <div id="home-listings-grid" class="grid-articles">
-      <p class="note" style="text-align:center;width:100%;">物件載入中…</p>
-    </div>
-    <p style="text-align:center;margin-top:20px"><a class="btn btn-ghost" href="listings/index.html">查看全部精選物件</a></p>
-  </div>
-</section>
-<script>
-(function(){
-  var DATA_URL = 'assets/data/listings.json?v=2';
-  var PREFIX = '';
-  var grid = document.getElementById('home-listings-grid');
-  if (!grid) return;
-
-  function esc(s){
-    var d = document.createElement('div');
-    d.textContent = s == null ? '' : String(s);
-    return d.innerHTML;
-  }
-
-  function card(item){
-    var cover = item['封面照片網址'] && item['封面照片網址'].trim();
-    if (cover && !/^https?:/.test(cover)) cover = PREFIX + cover;
-    var type = (item['類型'] || '').trim();
-    var title = (item['標題'] || '').trim();
-    if (!title) return '';
-    var area = (item['社區/區域'] || '').trim();
-    var ping = (item['坪數'] || '').trim();
-    var layout = (item['格局'] || '').trim();
-    var price = (item['價格(萬)'] || '').trim().replace(/,/g, '');
-    var highlight = (item['亮點簡介'] || '').trim();
-    var isRent = type === '出租';
-    var priceNum = price ? Number(price).toLocaleString('zh-TW') : '洽詢';
-    var priceLine = price ? (priceNum + (isRent ? ' 元／月' : ' 萬')) : priceNum;
-    var specLine = [ping ? (ping + '坪') : '', layout].filter(Boolean).join('｜');
-
-    return '<div class="article" data-cat="listing"><img class="article-cover" src="' + esc(cover || 'assets/img/og-image.jpg') + '" alt="' + esc(title) + '" width="1200" height="630" loading="lazy">'
-      + '<span class="tagline2 st-know">' + esc(type || '物件') + (area ? '｜' + esc(area) : '') + '</span>'
-      + '<h3>' + esc(title) + '</h3>'
-      + '<p>' + esc(specLine) + (highlight ? '｜' + esc(highlight) : '') + '</p>'
-      + '<a class="read-more-btn" href="https://line.me/ti/p/~show08955" target="_blank" rel="noopener">加 LINE 問更多 →</a>'
-      + '<div class="status">' + esc(priceLine) + '</div></div>';
-  }
-
-  fetch(DATA_URL)
-    .then(function(res){ if (!res.ok) throw new Error('fetch failed'); return res.json(); })
-    .then(function(items){
-      if (!items || !items.length){ throw new Error('no data'); }
-      items = items.slice(0, 4);
-      var html = items.map(card).filter(Boolean).join('');
-      grid.innerHTML = html || '<p class="note" style="text-align:center;width:100%;">目前沒有上架中的物件，歡迎直接加 LINE 詢問。</p>';
-    })
-    .catch(function(){
-      grid.innerHTML = '<p class="note" style="text-align:center;width:100%;">物件資料暫時載入不到，請到<a href="listings/index.html">精選物件頁</a>查看，或直接加 LINE 詢問。</p>';
-    });
-})();
-</script>
 
 <section id="mortgage-tool">
   <div class="wrap">
@@ -615,38 +549,6 @@
 </section>
 
 <!--FAQ-START-->
-<section id="cases">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">PROJECT REVIEW</span>
-      <h2>建案開箱</h2>
-      <p>青埔、大桃園新案的公開資料整理：基本資料、格局、市場資料與購買前要先問的事。</p>
-    </div>
-    <div class="grid-articles">
-      <div class="article"><img class="article-cover" src="assets/img/covers/case-zhongli-ruoyin.jpg" alt="中麗若隱開箱，青埔 A19 旁 39 坪純三房" width="1200" height="630" loading="lazy">
-        <span class="tagline2">建案開箱｜青埔 A19</span>
-        <h3>中麗若隱開箱｜青埔 A19 旁 39 坪純三房</h3>
-        <p>39 坪均質純三房、53 戶低戶數，近機捷 A19。整理公開資料、戶別格局、市場資料與要先向建商確認的事。</p>
-        <a class="read-more-btn" href="case/zhongli-ruoyin.html">閱讀全文 →</a>
-        <div class="status">資料整理：2026 年 9 月 6 日</div>
-      <div class="article"><img class="article-cover" src="assets/img/covers/case-cunshangcun2.jpg?v=2" alt="東柏村上村2開箱，桃園新屋區電梯公寓純二房" width="1200" height="630" loading="lazy">
-        <span class="tagline2">建案開箱｜桃園新屋區</span>
-        <h3>東柏村上村2｜新屋區電梯公寓純二房</h3>
-        <p>1棟16戶、皆為二房共A到D四種配置，24.27~27.9坪，我的家團隊專任銷售。把公開資料與購買前要問的事一次整理。</p>
-        <a class="read-more-btn" href="case/cunshangcun2.html">閱讀全文 →</a>
-        <div class="status">資料整理：2026 年 10 月</div>
-      <div class="article"><img class="article-cover" src="assets/img/covers/case-jiudu-zhuangyuan.jpg" alt="玖都莊園開箱，大園近青埔頂樓3房車，高規格防疫建材" width="1200" height="630" loading="lazy">
-        <span class="tagline2">建案開箱｜大園近青埔</span>
-        <h3>玖都莊園開箱｜頂樓邊間3房車，高規格防疫建材</h3>
-        <p>33.8坪頂樓邊間3房車，113年完工近全新。GIA新風機、太陽能發電、長庚活水等建材一次整理，附實拍公設照片。</p>
-        <a class="read-more-btn" href="case/jiudu-zhuangyuan.html">閱讀全文 →</a>
-        <div class="status">資料整理：2026 年 11 月</div>
-      </div>
-      </div>
-    </div>
-    <p style="text-align:center;margin-top:20px"><a class="btn btn-ghost" href="case/index.html">查看全部建案開箱</a></p>
-  </div>
-</section>
 
 <section id="faq">
   <div class="wrap">
